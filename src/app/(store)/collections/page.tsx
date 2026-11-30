@@ -37,7 +37,7 @@ export default async function CollectionPage({
           </p>
         </div> :
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2.5 md:gap-5 mt-10">
-          {filteredProducts.map((product) => (
+          {filteredProducts.map((product, index) => (
             <div
               key={product.id}
               className="mb-5 cursor-pointer relative"
@@ -49,6 +49,7 @@ export default async function CollectionPage({
                     src={product.thumbnail}
                     alt={product.title}
                     fill
+                    loading={index < 4 ? "eager" : "lazy"}
                     sizes="(max-width: 768px) 50vw, (max-width: 1024px) 25vw, 20vw"
                     className="object-cover bg-white"
                   />

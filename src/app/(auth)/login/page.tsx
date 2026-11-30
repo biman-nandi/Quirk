@@ -17,8 +17,8 @@ export default function LoginPage() {
       </div>
 
       <div className="w-[90%] max-w-xl h-fit p-5 sm:p-8 lg:p-10 shadow-md shadow-gray-400 rounded-md bg-white">
-        <h6 className="text-2xl font-bold text-center">Login <span className="font-normal">or</span> Signup</h6>
-        <p className="text-gray-600 tracking-wide text-center pt-3 pb-7">One OTP is all you need. Enter your email or phone number to securely access your account or create a new one instantly.</p>
+        <h6 className="text-2xl font-bold text-center">Welcome to Quirk!</h6>
+        <p className="text-gray-600 tracking-wide text-center pt-3 pb-7">Your next favorite find is just a step away. Enter your email or phone number to securely access your account or join the Quirk community.</p>
 
         <div>
           <label htmlFor="contact">Email or Phone</label>
@@ -27,7 +27,7 @@ export default function LoginPage() {
             type="text"
             id="contact"
             name="contact"
-            placeholder="example@mail.com or 1234567890"
+            placeholder="Enter your email or phone number"
             required
             pattern="^([^\s@]+@[^\s@]+\.[^\s@]+|[6-9][0-9]{9})$"
             title="Enter a valid email address or a 10–15 digit phone number"

@@ -1,11 +1,8 @@
+import { WanderingEyes } from "@/components/loading-ui/wandering-eyes";
 export default function Loading() {
   return (
-    <div className="flex min-h-[70vh] flex-col items-center justify-center gap-4">
-      <div className="h-12 w-12 animate-spin rounded-full border-4 border-gray-200 border-t-emerald-800" />
-
-      <p className="text-sm font-medium text-gray-500">
-        Loading, please wait...
-      </p>
+    <div className="flex justify-center items-center h-screen">
+      <WanderingEyes className="h-20 sm:h-40 text-[#16a34a]" />
     </div>
   );
-}
+};

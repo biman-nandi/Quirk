@@ -29,6 +29,7 @@ export default function NavBar() {
               alt="Quirk-logo" 
               width={120}
               height={120}
+              priority
               className="w-auto"
             />
           </Link>

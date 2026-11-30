@@ -24,7 +24,7 @@ export default function ProductNotFound() {
       <Link
         href='/collections'>
         <button className="mt-5 lg:mt-2.5 rounded bg-brand px-3 py-1.5 sm:px-6 sm:py-3 text-sm font-semibold text-white transition hover:bg-[#066B4D] cursor-pointer">
-          EXPLORE MORE ✨
+          EXPLORE MORE
         </button>
       </Link>
     </main>
