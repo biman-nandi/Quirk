@@ -13,7 +13,7 @@ export default function Home() {
       {/* ===================================================================================================== */}
       {/* Discover Collection */}
       {/* ===================================================================================================== */}
-      <div className="w-full h-[85vh] relative">
+      <div className="w-full h-[91vh] relative">
         <picture className="absolute h-full w-full block">
           <source
             media="(max-width: 768px)"
@@ -80,7 +80,7 @@ export default function Home() {
       {/* ===================================================================================================== */}
       {/* Sale Banner */}
       {/* ===================================================================================================== */}
-      <div className="relative h-[85vh] w-full">
+      <div className="relative h-screen w-full">
         <picture className="absolute h-full w-full block">
           <source
             media="(max-width: 768px)"

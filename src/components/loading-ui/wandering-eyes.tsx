@@ -99,7 +99,7 @@ function WanderingEyes({
       <span
         role="status"
         className={cn(
-          "@container-[size] relative inline-flex aspect-9/4 items-center justify-center align-middle [--eye-color:color-mix(in_srgb,currentColor_16%,transparent)] [--pupil-color:currentColor]",
+          "@container-size relative inline-flex aspect-9/4 items-center justify-center align-middle [--eye-color:color-mix(in_srgb,currentColor_16%,transparent)] [--pupil-color:currentColor]",
           className,
         )}
         style={eyesStyle}

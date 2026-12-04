@@ -572,67 +572,67 @@ export const collectionData: ProductsProps[] = [
     cod_available: "Cash on Delivery available at checkout.",
     return_policy: "Non-returnable due to hygiene reasons. Replacement only if delivered damaged or expired."
   },
-  {
-    id: 10,
-    title: "Body Lace Non Wired Total Support Bra",
-    rating: 4,
-    rating_average: 4,
-    review_count: 120,
-    rating_count: 15,
-    brand: "Marks & Spencer",
-    price: 1199,
-    originalPrice: 1999,
-    discount_percentage: 40.02,
-    thumbnail: "https://assets.myntassets.com/w_352,q_50,,dpr_3,fl_progressive,f_webp/assets/images/2026/AUGUST/31/dd5cf02b5a77448f82635c791aeef7e7.jpg",
-    images: [
-      "https://assets.myntassets.com/w_352,q_50,,dpr_3,fl_progressive,f_webp/assets/images/2026/AUGUST/31/dd5cf02b5a77448f82635c791aeef7e7.jpg",
-      "https://assets.myntassets.com/f_webp,fl_progressive/w_352,q_50,,dpr_3,fl_progressive,f_webp/assets/images/2026/AUGUST/31/1ca72a4ad7a744f591f29f3fb1cb0a93.jpg",
-      "https://assets.myntassets.com/f_webp,fl_progressive/w_352,q_50,,dpr_3,fl_progressive,f_webp/assets/images/2026/AUGUST/31/7601e9dcff96432c98953a44be240d52.jpg",
-      "https://assets.myntassets.com/f_webp,fl_progressive/w_352,q_50,,dpr_3,fl_progressive,f_webp/assets/images/2026/AUGUST/31/5b56662267934367910ce2cb14d2bd89.jpg",
-      "https://assets.myntassets.com/f_webp,fl_progressive/w_352,q_50,,dpr_3,fl_progressive,f_webp/assets/images/2026/AUGUST/31/95002e8813634292bfd10159dd520d3f.jpg"
-    ],
-    category: "bra",
-    description: "An animal lace design lends a pretty touch to this full cup bra from our body range. it offers total support for a fuller bust, with non-wired, non-padded cups for a natural shape. smooth edges and bonded side wings give a flat finish under clothes, effortlessly creating a sleek silhouette.",
-    highlights: [
-      "Animal lace design with non-wired, non-padded cups",
-      "Total support for a fuller bust",
-      "Smooth edges and bonded side wings for a flat finish",
-      "Full cup coverage for a natural shape",
-      "Hand wash recommended"
-    ],
-    specifications: [
-      { label: "Brand", value: "Marks & Spencer" },
-      { label: "Pattern", value: "Animal Lace" },
-      { label: "Cup Type", value: "Full Cup, Non-Padded" },
-      { label: "Wiring", value: "Non-Wired" },
-      { label: "Support", value: "Total Support" },
-      { label: "Wash Care", value: "Hand Wash" }
-    ],
-    reviews: [
-      {
-        rating: 4,
-        comment: "Very comfortable and supportive. The lace feels soft, not scratchy.",
-        reviewerName: "Ayesha Khan",
-        reviewerEmail: "ayesha.khan@example.com",
-        date: "2026-09-03"
-      },
-      {
-        rating: 5,
-        comment: "Great fit for a fuller bust. No digging and gives a smooth shape under clothes.",
-        reviewerName: "Sonia Thomas",
-        reviewerEmail: "sonia.thomas@example.com",
-        date: "2026-09-27"
-      },
-      {
-        rating: 3,
-        comment: "Comfortable but the sizing runs a bit small. Consider ordering one size up.",
-        reviewerName: "Ritu Malhotra",
-        reviewerEmail: "ritu.malhotra@example.com",
-        date: "2026-10-09"
-      }
-    ],
-    shipping_information: "Standard delivery in 3-5 business days. Free shipping on orders above ₹999.",
-    cod_available: "Cash on Delivery available at checkout.",
-    return_policy: "Non-returnable due to hygiene reasons. Replacement only if delivered damaged or incorrect."
-  }
+  // {
+  //   id: 10,
+  //   title: "Body Lace Non Wired Total Support Bra",
+  //   rating: 4,
+  //   rating_average: 4,
+  //   review_count: 120,
+  //   rating_count: 15,
+  //   brand: "Marks & Spencer",
+  //   price: 1199,
+  //   originalPrice: 1999,
+  //   discount_percentage: 40.02,
+  //   thumbnail: "https://assets.myntassets.com/w_352,q_50,,dpr_3,fl_progressive,f_webp/assets/images/2026/AUGUST/31/dd5cf02b5a77448f82635c791aeef7e7.jpg",
+  //   images: [
+  //     "https://assets.myntassets.com/w_352,q_50,,dpr_3,fl_progressive,f_webp/assets/images/2026/AUGUST/31/dd5cf02b5a77448f82635c791aeef7e7.jpg",
+  //     "https://assets.myntassets.com/f_webp,fl_progressive/w_352,q_50,,dpr_3,fl_progressive,f_webp/assets/images/2026/AUGUST/31/1ca72a4ad7a744f591f29f3fb1cb0a93.jpg",
+  //     "https://assets.myntassets.com/f_webp,fl_progressive/w_352,q_50,,dpr_3,fl_progressive,f_webp/assets/images/2026/AUGUST/31/7601e9dcff96432c98953a44be240d52.jpg",
+  //     "https://assets.myntassets.com/f_webp,fl_progressive/w_352,q_50,,dpr_3,fl_progressive,f_webp/assets/images/2026/AUGUST/31/5b56662267934367910ce2cb14d2bd89.jpg",
+  //     "https://assets.myntassets.com/f_webp,fl_progressive/w_352,q_50,,dpr_3,fl_progressive,f_webp/assets/images/2026/AUGUST/31/95002e8813634292bfd10159dd520d3f.jpg"
+  //   ],
+  //   category: "bra",
+  //   description: "An animal lace design lends a pretty touch to this full cup bra from our body range. it offers total support for a fuller bust, with non-wired, non-padded cups for a natural shape. smooth edges and bonded side wings give a flat finish under clothes, effortlessly creating a sleek silhouette.",
+  //   highlights: [
+  //     "Animal lace design with non-wired, non-padded cups",
+  //     "Total support for a fuller bust",
+  //     "Smooth edges and bonded side wings for a flat finish",
+  //     "Full cup coverage for a natural shape",
+  //     "Hand wash recommended"
+  //   ],
+  //   specifications: [
+  //     { label: "Brand", value: "Marks & Spencer" },
+  //     { label: "Pattern", value: "Animal Lace" },
+  //     { label: "Cup Type", value: "Full Cup, Non-Padded" },
+  //     { label: "Wiring", value: "Non-Wired" },
+  //     { label: "Support", value: "Total Support" },
+  //     { label: "Wash Care", value: "Hand Wash" }
+  //   ],
+  //   reviews: [
+  //     {
+  //       rating: 4,
+  //       comment: "Very comfortable and supportive. The lace feels soft, not scratchy.",
+  //       reviewerName: "Ayesha Khan",
+  //       reviewerEmail: "ayesha.khan@example.com",
+  //       date: "2026-09-03"
+  //     },
+  //     {
+  //       rating: 5,
+  //       comment: "Great fit for a fuller bust. No digging and gives a smooth shape under clothes.",
+  //       reviewerName: "Sonia Thomas",
+  //       reviewerEmail: "sonia.thomas@example.com",
+  //       date: "2026-09-27"
+  //     },
+  //     {
+  //       rating: 3,
+  //       comment: "Comfortable but the sizing runs a bit small. Consider ordering one size up.",
+  //       reviewerName: "Ritu Malhotra",
+  //       reviewerEmail: "ritu.malhotra@example.com",
+  //       date: "2026-10-09"
+  //     }
+  //   ],
+  //   shipping_information: "Standard delivery in 3-5 business days. Free shipping on orders above ₹999.",
+  //   cod_available: "Cash on Delivery available at checkout.",
+  //   return_policy: "Non-returnable due to hygiene reasons. Replacement only if delivered damaged or incorrect."
+  // }
 ]
