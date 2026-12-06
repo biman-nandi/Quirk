@@ -3,6 +3,7 @@ import "./globals.css";
 import localFont from 'next/font/local'
 import { Arvo, Sanchez } from "next/font/google";
 import { cn } from "@/lib/utils";
+import {Toast} from '@heroui/react'
 
 
 const helveticaNeue = localFont({
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body>
         {children}
+        <Toast.Provider placement="bottom" />
       </body>
     </html>
   );

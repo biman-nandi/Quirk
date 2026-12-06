@@ -128,3 +128,18 @@ export function filterProducts(
     })
   )
 }
+
+export function identifyInputType(input: string) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const mobileRegex = /^\+?[1-9]\d{9,14}$/;
+
+  if (emailRegex.test(input)) {
+    return "email";
+  }
+
+  if (mobileRegex.test(input)) {
+    return "mobile";
+  }
+
+  return "invalid"
+}

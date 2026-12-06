@@ -6,6 +6,7 @@ import { FaRegUser } from "react-icons/fa";
 import { menuData } from "@/data/menudata";
 import MegaMenu from '@/components/MegaMenu'
 import { MenuDataProps } from "@/types";
+import LogoutButton from "./Auth/LogoutButton";
 
 
 export default function NavBar() {
@@ -24,9 +25,9 @@ export default function NavBar() {
             <g mask="url(#mask0_1943_854)"> <path d="M4 17.2692V16.2692H15V17.2692H4ZM4 12.5V11.5H20V12.5H4ZM4 7.73071V6.73071H20V7.73071H4Z" fill="#121212"></path> </g> </svg>
 
           <Link href="/">
-            <Image 
-              src="/logo.png" 
-              alt="Quirk-logo" 
+            <Image
+              src="/logo.png"
+              alt="Quirk-logo"
               width={120}
               height={120}
               priority
@@ -51,8 +52,8 @@ export default function NavBar() {
               <MegaMenu key={menu.title} menu={menu} />
             ))}
 
-            <Link 
-              href='/blogs' 
+            <Link
+              href='/blogs'
               className="addHoverEffect py-7 cursor-pointer"
             >
               BLOGS
@@ -83,7 +84,7 @@ export default function NavBar() {
 
           <IoSearchSharp className="hidden sm:block text-lg sm:text-2xl lg:hidden cursor-pointer" />
 
-          <Link 
+          <Link
             href='/wishlist'
             className="hidden sm:block text-lg sm:text-2xl cursor-pointer"
           >
@@ -104,12 +105,12 @@ export default function NavBar() {
           </div>
 
           <div className="relative group">
-              <Link
-                href='/profile'
-                className="text-lg sm:h-24 cursor-pointer py-7"
-              >
-               <FaRegUser />
-              </Link>
+            <Link
+              href='/profile'
+              className="text-lg sm:h-24 cursor-pointer py-7"
+            >
+              <FaRegUser />
+            </Link>
 
             <ul className="absolute top-5 -right-5 mt-0 hidden group-hover:flex bg-[#ebebeb] flex-col z-50 p-3 whitespace-nowrap border border-gray-400 rounded-md space-y-1 w-60 text-gray-600 text-sm">
               <li className="text-black font-bold">Hello, John Doe</li>
@@ -118,8 +119,8 @@ export default function NavBar() {
               <hr className="text-gray-300" />
 
               <li>
-                <Link 
-                  href='/profile/orders' 
+                <Link
+                  href='/profile/orders'
                   className="hover:underline cursor-pointer"
                 >
                   Orders
@@ -127,7 +128,7 @@ export default function NavBar() {
               </li>
 
               <li>
-                <Link 
+                <Link
                   href='/wishlist'
                   className="hover:underline cursor-pointer"
                 >
@@ -136,8 +137,8 @@ export default function NavBar() {
               </li>
 
               <li>
-                <Link 
-                  href='/contact-us' 
+                <Link
+                  href='/contact-us'
                   className="hover:underline cursor-pointer"
                 >
                   Contact Us
@@ -147,8 +148,8 @@ export default function NavBar() {
               <hr className="text-gray-300" />
 
               <li>
-                <Link 
-                  href='/coupons' 
+                <Link
+                  href='/coupons'
                   className="hover:underline cursor-pointer"
                 >
                   Coupons
@@ -156,8 +157,8 @@ export default function NavBar() {
               </li>
 
               <li>
-                <Link 
-                  href='/profile/manage-address' 
+                <Link
+                  href='/profile/manage-address'
                   className="hover:underline cursor-pointer"
                 >
                   Saved Address
@@ -167,8 +168,8 @@ export default function NavBar() {
               <hr className="text-gray-300" />
 
               <li>
-                <Link 
-                  href='/profile' 
+                <Link
+                  href='/profile'
                   className="hover:underline cursor-pointer"
                 >
                   Edit Profile
@@ -176,11 +177,7 @@ export default function NavBar() {
               </li>
 
               <li>
-                <span 
-                  className="hover:underline cursor-pointer"
-                >
-                  Logout
-                </span>
+                <LogoutButton styles="hover:underline cursor-pointer text-center" />
               </li>
             </ul>
           </div>

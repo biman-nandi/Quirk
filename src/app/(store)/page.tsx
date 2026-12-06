@@ -3,9 +3,9 @@ import Image from "next/image";
 import { MdArrowForward } from "react-icons/md";
 import { newArrivalsData } from "@/data/newArrivals";
 import { bestSellerData } from "@/data/bestSellerData";
-import { BestSellerCarousel } from "@/components/ProductsCarousel";
+import { BestSellerCarousel } from "@/components/Carousels/ProductsCarousel";
 import { exploreCollectionData } from "@/data/exploreCollectionsData";
-import { ExploreCollectionsCarousel } from "@/components/CategoryCarousel";
+import { ExploreCollectionsCarousel } from "@/components/Carousels/CategoryCarousel";
 
 export default function Home() {
   return (

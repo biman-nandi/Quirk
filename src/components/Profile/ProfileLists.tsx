@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import LogoutButton from "../Auth/LogoutButton";
 
 export default function ProfileLists() {
   const pathname = usePathname().split('/')
@@ -28,9 +29,7 @@ export default function ProfileLists() {
       </li>
 
       <li className="shrink-0">
-        <button type="button" className="w-full text-left px-3 py-2 hover:bg-[#121212] hover:text-white text-lg rounded-2xl cursor-pointer border border-gray-300">
-          Log out
-        </button>
+        <LogoutButton styles="w-full text-left px-3 py-2 hover:bg-[#121212] hover:text-white text-lg rounded-2xl cursor-pointer border border-gray-300" />
       </li>
     </ul>
   );

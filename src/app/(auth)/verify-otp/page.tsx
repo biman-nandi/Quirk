@@ -1,3 +1,4 @@
+import VerifyOtpForm from "@/components/Auth/VerifyOtpForm";
 import Image from "next/image";
 
 export default function VerifyOtpPage() {
@@ -20,20 +21,7 @@ export default function VerifyOtpPage() {
         <h6 className="text-2xl font-bold text-center">One Little Quirk Away!</h6>
         <p className="text-gray-600 tracking-wide text-center pt-3 pb-7">Your Quirk adventure is almost ready! Enter the verification code we've sent your way and unlock a world of finds worth falling for.</p>
 
-        <div>
-          <input
-            type="text"
-            id="verificationCode"
-            name="verificationCode"
-            placeholder="Enter your OTP"
-            required
-            pattern="^[0-9]{6}$"
-            title="Enter a valid OTP"
-            className="w-full outline-none border border-gray-400 my-4 p-2 bg-gray-300 rounded"
-          />
-
-          <button type="submit" className="w-full bg-brand text-white py-3 rounded mt-1.5 cursor-pointer hover:bg-[#066B4D] active:scale-[0.98] transition-all duration-300">Log in</button>
-        </div>
+        <VerifyOtpForm />
       </div>
     </div>
   );

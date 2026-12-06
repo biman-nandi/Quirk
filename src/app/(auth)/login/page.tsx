@@ -1,3 +1,4 @@
+import LoginForm from "@/components/Auth/LoginForm";
 import Image from "next/image";
 
 export default function LoginPage() {
@@ -20,22 +21,7 @@ export default function LoginPage() {
         <h6 className="text-2xl font-bold text-center">Welcome to Quirk!</h6>
         <p className="text-gray-600 tracking-wide text-center pt-3 pb-7">Your next favorite find is just a step away. Enter your email or phone number to securely access your account or join the Quirk community.</p>
 
-        <div>
-          <label htmlFor="contact">Email or Phone</label>
-
-          <input
-            type="text"
-            id="contact"
-            name="contact"
-            placeholder="Enter your email or phone number"
-            required
-            pattern="^([^\s@]+@[^\s@]+\.[^\s@]+|[6-9][0-9]{9})$"
-            title="Enter a valid email address or a 10–15 digit phone number"
-            className="w-full outline-none border border-gray-400 my-4 p-2 bg-gray-300 rounded"
-          />
-
-          <button type="submit" className="w-full bg-brand text-white py-3 rounded mt-1.5 cursor-pointer hover:bg-[#066B4D] active:scale-[0.98] transition-all duration-300">Get OTP</button>
-        </div>
+        <LoginForm />
       </div>
     </div>
   );

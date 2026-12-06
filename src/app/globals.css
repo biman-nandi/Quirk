@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@heroui/styles";
 
 @theme {
   /* Colors */
@@ -165,5 +166,38 @@ body {
   }
   html {
     @apply font-sans;
+  }
+}
+
+@layer components {
+  /* Main toast container */
+  .toast {
+    @apply w-fit max-w-full mx-auto shadow-xl rounded-sm border border-gray-300 text-center;
+    background-color: #e5f6df;
+    color: #121212;
+  }
+
+  /* Toast content */
+  .toast__content {
+    @apply gap-1;
+  }
+
+  /* Toast title */
+  .toast__title {
+    @apply text-sm font-semibold;
+  }
+
+  /* Toast description */
+  .toast__description {
+    @apply text-xs text-gray-500;
+  }
+
+  /* Success toast */
+  .toast--success {
+  }
+
+  /* Danger toast */
+  .toast--danger {
+
   }
 }
