@@ -53,7 +53,6 @@ export type CarouselProps = {
 export type ProductsProps = {
   id: number,
   title: string,
-  rating: number,
   rating_average: number,
   review_count: number,
   rating_count: number,

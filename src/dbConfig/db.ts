@@ -11,11 +11,11 @@ export const pool = new Pool({
 const connectDB = async() => {
   try {
     const res = await pool.query('SELECT NOW()');
-    console.log("Database connection successful");
+    console.log("✅ Database connection successful");
     return res
     
   } catch (error: any) {
-    console.log("Database connection failed", error.message)
+    console.log("❌ Database connection failed", error.message)
     process.exit(1)
   }
 }

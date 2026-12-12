@@ -4,14 +4,15 @@ export const collectionData: ProductsProps[] = [
   {
     id: 1,
     title: "MF Retail Girls Maxi/Full Length Festive/Wedding Dress (Blue, Half Sleeve)",
-    rating: 4.0,
-    rating_average: 4.0,
-    review_count: 30,
-    rating_count: 30,
+
+    rating_average: 4.0,  // ===========================================================
+    review_count: 30, // ===========================================================
+    rating_count: 30, // ===========================================================
+    
     brand: "MF Retail",
     price: 870.00,
     originalPrice: 1487.00,
-    discount_percentage: 41.49,
+    discount_percentage: 41.49, // ===========================================================
     thumbnail: "https://rukminim2.flixcart.com/image/960/960/xif0q/gown/s/1/7/12y-15-16-years-sleeveless-stitched-llp-new-13-5-mf-retail-16y-original-imahndx6snxzyrk6.jpeg?q=90",
     images: [
       "https://rukminim2.flixcart.com/image/960/960/xif0q/gown/s/1/7/12y-15-16-years-sleeveless-stitched-llp-new-13-5-mf-retail-16y-original-imahndx6snxzyrk6.jpeg?q=90",
@@ -64,7 +65,6 @@ export const collectionData: ProductsProps[] = [
   {
     id: 2,
     title: "Allen Solly Boys Slim Fit Striped Casual Shirt",
-    rating: 2.9,
     rating_average: 2.9,
     review_count: 3,
     rating_count: 3,
@@ -126,7 +126,6 @@ export const collectionData: ProductsProps[] = [
   {
     id: 3,
     title: "Anula Nexus Woven, Embroidered, Floral Print, Self Design, Paisley Banarasi Satin Saree (Mustard)",
-    rating: 4.9,
     rating_average: 4.9,
     review_count: 163,
     rating_count: 163,
@@ -195,7 +194,6 @@ export const collectionData: ProductsProps[] = [
   {
     id: 4,
     title: "Men Tailored Fit Solid Spread Collar Formal Shirt",
-    rating: 4.6,
     rating_average: 4.6,
     review_count: 16387,
     rating_count: 16387,
@@ -258,7 +256,6 @@ export const collectionData: ProductsProps[] = [
   {
     id: 5,
     title: "APPLE iPhone 17",
-    rating: 4.6,
     rating_average: 4.6,
     review_count: 16387,
     rating_count: 16387,
@@ -322,7 +319,6 @@ export const collectionData: ProductsProps[] = [
   {
     id: 6,
     title: "Air Max Dawn Men's Shoes",
-    rating: 4.7,
     rating_average: 4.7,
     review_count: 232,
     rating_count: 232,
@@ -384,7 +380,6 @@ export const collectionData: ProductsProps[] = [
   {
     id: 7,
     title: "Titan Workwear Multifunction Black Dial Black Metal Strap Analog Watch",
-    rating: 4.3,
     rating_average: 4.3,
     review_count: 13664,
     rating_count: 13664,
@@ -446,7 +441,6 @@ export const collectionData: ProductsProps[] = [
   {
     id: 8,
     title: "Apple MacBook Air",
-    rating: 4.8,
     rating_average: 4.8,
     review_count: 2580,
     rating_count: 2580,
@@ -510,7 +504,6 @@ export const collectionData: ProductsProps[] = [
   {
     id: 9,
     title: "Essence Mascara Lash Princess",
-    rating: 2.6,
     rating_average: 2.6,
     review_count: 120,
     rating_count: 120,

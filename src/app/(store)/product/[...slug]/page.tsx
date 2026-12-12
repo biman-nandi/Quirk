@@ -8,13 +8,18 @@ import { TbTruckDelivery } from "react-icons/tb";
 import { RiExchangeLine, RiFileList3Line } from "react-icons/ri";
 import { formatedFullDate } from "@/utils";
 import { notFound } from "next/navigation";
+import axios from "axios";
 
 
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string[] }> }) {
   const { slug } = await params
   const id = slug[slug.length - 1]
-  const filteredProduct = collectionData.find(product => product.id === Number(id))
+
+  const product = await axios.get(`${process.env.BASE_URL}/api/products`, { params: { id: id } })
+  const filteredProduct = product.data.data
+
+  // const filteredProduct = collectionData.find(product => product.id === Number(id))
 
 
   const formatedPrice = (price: number) => {
@@ -131,17 +136,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {/* Price */}
           <div className="mt-5 flex items-center gap-2 sm:gap-3.5">
             <span className="font-bold text-lg lg:text-2xl">
-              {formatedPrice(Math.floor(filteredProduct?.price!))}
+              {formatedPrice(filteredProduct?.price)}
             </span>
 
             <span className="text-gray-500 text-base lg:text-xl">
               MRP <span className="line-through">
-                {formatedPrice(Math.floor((Number(filteredProduct?.discount_percentage) + 100) / 100 * filteredProduct?.price!))}
+                {formatedPrice(filteredProduct?.original_price)}
               </span>
             </span>
 
             <span className="text-discount font-semibold inline text-base lg:text-xl">
-              ({Math.floor(filteredProduct?.discount_percentage!)}% OFF)
+              ({filteredProduct?.discount_percentage}% OFF)
             </span>
           </div>
 
@@ -228,7 +233,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <h1 className="font-semibold flex items-center">Product Highlights<RiFileList3Line className="inline ml-1" /></h1>
 
             <ul className="mt-3 space-y-2 text-gray-700">
-              {filteredProduct?.highlights?.map((item, idx) => (
+              {filteredProduct?.highlights?.map((item: any, idx: number) => (
                 <li key={idx} className="flex gap-2"><div>✓</div> {item}</li>
               ))}
             </ul>
@@ -240,7 +245,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <div className="border-t border-t-gray-400 pt-5">
             <h1 className="font-semibold">Specifications<AiOutlineProduct className="inline ml-1" /></h1>
 
-            {filteredProduct?.specifications?.map((item, idx) => (
+            {filteredProduct?.specifications?.map((item: any, idx: number) => (
               <div key={item.label} className={`mt-3 pb-3 ${idx !== filteredProduct.specifications.length - 1 && "border-b"} border-gray-300 flex justify-between`}>
                 <span className="text-gray-600">{item.label}</span>
                 <span>{item.value}</span>
@@ -251,33 +256,41 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
 
           {/* Customer Reviews  */}
-          <div className="mt-5 border-t border-t-gray-400 border-b border-b-gray-400 pt-8 pb-5">
-            <h1 className="font-semibold">Customer Reviews ({filteredProduct?.reviews.length})</h1>
+          <div className="mt-5 border-t border-t-gray-400 pt-8 pb-5">
+            <h1 className="font-semibold">Customer Reviews ({filteredProduct?.review_count})</h1>
 
-            {filteredProduct?.reviews.map((item, idx) => (
-              <div key={idx}
-                className={`${idx !== filteredProduct?.reviews.length - 1 ? `border-b` : 'border-0'}  border-b-gray-300 my-1 flex gap-5 py-2`}
-              >
-                <div className={`flex items-baseline w-fit ${item.rating < 3 ? "bg-red-700" : "bg-green-700"} text-white px-1 h-fit`}>
-                  <span className="text-sm">{item.rating}</span>
-                  <FaStar className="text-white text-xs ml-0.5" />
-                </div>
+            {filteredProduct?.review_count > 0
+              ?
+              <div>
+                {filteredProduct?.reviews.map((item: any, idx: number) => (
+                  <div key={idx}
+                    className={`${idx !== filteredProduct?.reviews.length - 1 ? `border-b` : 'border-0'}  border-b-gray-300 my-1 flex gap-5 py-2`}
+                  >
+                    <div className={`flex items-baseline w-fit ${item.rating < 3 ? "bg-red-700" : "bg-green-700"} text-white px-1 h-fit`}>
+                      <span className="text-sm">{item.rating}</span>
+                      <FaStar className="text-white text-xs ml-0.5" />
+                    </div>
 
-                <div>
-                  <span>{item.comment}</span>
+                    <div>
+                      <span>{item.comment}</span>
 
-                  <div className="text-gray-600">
-                    <span>{item.reviewerName}</span>
-                    <span> | </span>
-                    <span>{item.reviewerEmail}</span>
-                    <span> | </span>
-                    <span>{formatedFullDate(item.date)}
-                    </span>
+                      <div className="text-gray-600">
+                        <span>{item.fullName}</span>
+                        <span> | </span>
+                        <span>{item.email}</span>
+                        <span> | </span>
+                        <span>{formatedFullDate(item.date)}
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                ))}
               </div>
-            ))}
-
+              :
+              <p className="text-gray-600 mt-5">
+                No reviews yet
+              </p>
+            }
           </div>
         </div>
       </main>

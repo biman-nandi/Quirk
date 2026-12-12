@@ -6,6 +6,7 @@ import { MdFavoriteBorder } from "react-icons/md";
 import CategoryFilters from '@/components/CategoryFilters'
 import { Suspense } from 'react'
 import Image from "next/image";
+import axios from "axios";
 
 
 export default async function CollectionPage({
@@ -15,7 +16,9 @@ export default async function CollectionPage({
 }) {
   const { f } = await searchParams
   const filters = parseFilters(f ?? null)
-  const filteredProducts = filterProducts(collectionData, filters)
+
+  const allProducts = await axios.get(`${process.env.BASE_URL}/api/products/collections`)
+  const filteredProducts = allProducts.data.data
 
 
   return (
@@ -37,12 +40,12 @@ export default async function CollectionPage({
           </p>
         </div> :
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2.5 md:gap-5 mt-10">
-          {filteredProducts.map((product, index) => (
+          {filteredProducts.map((product: any, index: number) => (
             <div
               key={product.id}
               className="mb-5 cursor-pointer relative"
             >
-              <Link href={`/product/${createSlug(product.category)}/${createSlug(product.brand)}/${createSlug(product.title)}/${product.id}`}
+              <Link href={`/product/${createSlug(product.categories[0])}/${createSlug(product.brand)}/${createSlug(product.title)}/${product.id}`}
               >
                 <div className="aspect-3/4 overflow-hidden relative">
                   <Image
@@ -69,8 +72,8 @@ export default async function CollectionPage({
                   <div className="flex flex-wrap items-center text-xs 300:text-sm lg:text-base lg:tracking-wider gap-1 lg:gap-2 mt-1">
                     <span className="font-semibold">{formatedPrice(product.price)}</span>
 
-                    <span className="text-gray-500 line-through">{formatedPrice(product.originalPrice)}</span>
-                    <span className="text-discount flex items-center tracking-wider"><FaArrowDown className="size-2 lg:size-3" /> {discountedPercentage(product.originalPrice, product.price)}%</span>
+                    <span className="text-gray-500 line-through">{formatedPrice(product.original_price)}</span>
+                    <span className="text-discount flex items-center tracking-wider"><FaArrowDown className="size-2 lg:size-3" /> {product.discount_percentage}%</span>
                   </div>
                 </div>
               </Link>
