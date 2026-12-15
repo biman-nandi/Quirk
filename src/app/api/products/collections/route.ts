@@ -1,8 +1,30 @@
 import { pool } from "@/dbConfig/db"
-import { NextResponse } from "next/server"
+import { NextRequest, NextResponse } from "next/server"
+import jwt from 'jsonwebtoken'
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
+    const token = request.cookies.get('session_token')?.value
+
+    if (!token) {
+      return NextResponse.json(
+        { error: "Unauthorized access" },
+        { status: 401 }
+      )
+    }
+
+    const secretKey = process.env.JWT_SECRET
+
+    if (!secretKey) {
+      return NextResponse.json(
+        { error: "Secret key not found" },
+        { status: 400 }
+      )
+    }
+
+    const decoded = jwt.verify(token, secretKey) as { id: string }
+    const userId = decoded.id
+
     const products = await pool.query(`
       SELECT 
         p.id, 
@@ -13,23 +35,45 @@ export async function GET() {
         p.categories, 
         p.thumbnail,
         p.discount_percentage,
+
         ROUND(AVG(r.rating)::numeric, 1) AS rating_average, 
-        COUNT(r.user_id) AS rating_count 
+        COUNT(r.user_id) AS rating_count,
+
+        CASE
+          WHEN wi.product_id IS NOT NULL THEN TRUE
+          ELSE FALSE
+        END AS is_wishlisted
+
       FROM products p
+
       LEFT JOIN reviews r
         ON p.id = r.product_id
-      GROUP BY p.id;
-    `)
+      
+      LEFT JOIN wishlists w
+        ON w.user_id = $1
 
-    if (!products) {
+      LEFT JOIN wishlist_items wi
+        ON wi.wishlist_id = w.id
+        AND wi.product_id = p.id
+        
+      GROUP BY p.id, wi.product_id;
+    `, [userId])
+
+    if (products.rows.length === 0) {
       return NextResponse.json(
-        { error: "No products found" },
+        {
+          data: [],
+          message: "No products found"
+        },
         { status: 404 }
       )
     }
 
     return NextResponse.json(
-      { data: products.rows },
+      {
+        data: products.rows,
+        message: "Products fetched successfully"
+      },
       { status: 200 }
     )
 

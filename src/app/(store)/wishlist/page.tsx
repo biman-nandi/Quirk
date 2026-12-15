@@ -1,15 +1,24 @@
-import { collectionData } from "@/data/collectionData";
-import { IoMdClose } from "react-icons/io";
 import Image from "next/image";
-import { createSlug, discountedPercentage, formatedPrice } from "@/utils";
+import { createSlug, formatedPrice } from "@/utils";
 import { FaArrowDown } from "react-icons/fa";
 import Link from "next/link";
+import axios from "axios";
+import { cookies } from "next/headers";
+import RemoveProduct from "@/components/Wishlist/RemoveProduct";
 
-export default function WishlistPage() {
-  const filteredProduct = collectionData
+export default async function WishlistPage() {
+  const cookieStore = await cookies()
+
+  const result = await axios.get(`${process.env.BASE_URL}/api/products/wishlist`,
+    {
+      headers: {
+        Cookie: cookieStore.toString()
+      }
+    }
+  )
+  const filteredProduct = result.data.data
   return (
     <div>
-
       {
         filteredProduct.length > 0 ? (
           <main className="px-3 sm:px-10 my-15">
@@ -19,12 +28,12 @@ export default function WishlistPage() {
 
             {
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-8 mt-5">
-                {filteredProduct.map((product, index) => (
+                {filteredProduct.map((product: any, index: number) => (
                   <div key={product.id} className="shadow-md bg-white rounded">
 
                     {/* Image */}
                     <div className="bg-white aspect-4/5 relative rounded-t overflow-hidden">
-                      <Link href={`/product/${createSlug(product.category)}/${createSlug(product.brand)}/${createSlug(product.title)}/${product.id}`} className="relative block h-full w-full leading-none">
+                      <Link href={`/product/${createSlug(product.categories[0])}/${createSlug(product.brand)}/${createSlug(product.title)}/${product.id}`} className="relative block h-full w-full leading-none">
                         <Image
                           src={product.thumbnail}
                           alt={product.title}
@@ -35,9 +44,7 @@ export default function WishlistPage() {
                         />
                       </Link>
 
-                      <button type="button" className="cursor-pointer">
-                        <IoMdClose className="absolute right-2 top-2 z-40 text-lg border border-gray-300 rounded-full p-0.5 bg-white/90 size-6 " />
-                      </button>
+                      <RemoveProduct productId={product.id} />
                     </div>
 
                     {/* Title */}
@@ -47,8 +54,8 @@ export default function WishlistPage() {
                       <div className="flex justify-center flex-wrap items-center text-xs 300:text-sm lg:text-base lg:tracking-wider gap-1 lg:gap-2 mt-1">
                         <span className="font-semibold">{formatedPrice(product.price)}</span>
 
-                        <span className="text-gray-500 line-through">{formatedPrice(product.originalPrice)}</span>
-                        <span className="text-discount flex items-center tracking-wider"><FaArrowDown className="size-2 lg:size-3" /> {discountedPercentage(product.originalPrice, product.price)}%</span>
+                        <span className="text-gray-500 line-through">{formatedPrice(product.original_price)}</span>
+                        <span className="text-discount flex items-center tracking-wider"><FaArrowDown className="size-2 lg:size-3" /> {product.discount_percentage}%</span>
                       </div>
                     </div>
 

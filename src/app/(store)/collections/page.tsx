@@ -1,4 +1,3 @@
-import { collectionData } from "@/data/collectionData";
 import Link from "next/link";
 import { createSlug, formatedPrice, formatedRating, discountedPercentage, parseFilters, filterProducts } from "@/utils";
 import { FaArrowDown, FaStar } from "react-icons/fa";
@@ -7,6 +6,8 @@ import CategoryFilters from '@/components/CategoryFilters'
 import { Suspense } from 'react'
 import Image from "next/image";
 import axios from "axios";
+import AddProduct from "@/components/Wishlist/AddProduct";
+import { cookies } from "next/headers";
 
 
 export default async function CollectionPage({
@@ -14,10 +15,21 @@ export default async function CollectionPage({
 }: {
   searchParams: Promise<{ f?: string }>
 }) {
+  const cookieStore = await cookies()
   const { f } = await searchParams
   const filters = parseFilters(f ?? null)
 
-  const allProducts = await axios.get(`${process.env.BASE_URL}/api/products/collections`)
+  let allProducts;
+
+  if (!cookieStore.toString()) {
+    allProducts = await axios.get(`${process.env.BASE_URL}/api/products/collections`)
+  } else {
+    allProducts = await axios.get(`${process.env.BASE_URL}/api/products/collections`, {
+      headers: {
+        Cookie: cookieStore.toString()
+      }
+    })
+  }
   const filteredProducts = allProducts.data.data
 
 
@@ -78,13 +90,13 @@ export default async function CollectionPage({
                 </div>
               </Link>
 
-              <button
-                type="button"
-                aria-label="Add to wishlist"
-                className="bg-white/70 shadow-sm p-1 sm:p-2 rounded-full absolute z-40 top-2 right-2"
-              >
-                <MdFavoriteBorder className="size-5 sm:size-6" />
-              </button>
+              <AddProduct
+                productId={product.id}
+                from="collections"
+                buttonStyles="bg-white/70 shadow-sm p-1 sm:p-2 rounded-full absolute z-40 top-2 right-2 border border-gray-300"
+                iconStyles="size-5 sm:size-6"
+                isWishlisted={product.is_wishlisted}
+              />
             </div>
           ))}
         </div>}

@@ -1,4 +1,3 @@
-import { collectionData } from "@/data/collectionData"
 import { FaStar } from "react-icons/fa";
 import { AiOutlineProduct } from "react-icons/ai";
 import { MdOutlineShoppingBag, MdFavoriteBorder, MdOutlinePayments, MdOutlineDeliveryDining } from "react-icons/md";
@@ -9,18 +8,31 @@ import { RiExchangeLine, RiFileList3Line } from "react-icons/ri";
 import { formatedFullDate } from "@/utils";
 import { notFound } from "next/navigation";
 import axios from "axios";
+import AddProduct from "@/components/Wishlist/AddProduct";
+import { cookies } from "next/headers";
 
 
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string[] }> }) {
+  const cookieStore = await cookies()
   const { slug } = await params
   const id = slug[slug.length - 1]
 
-  const product = await axios.get(`${process.env.BASE_URL}/api/products`, { params: { id: id } })
+  let product;
+
+  if (!cookieStore.toString()) {
+    product = await axios.get(`${process.env.BASE_URL}/api/products`, { params: { id: id } })
+  } else {
+    product = await axios.get(`${process.env.BASE_URL}/api/products`, {
+      params: {
+        id: id
+      },
+      headers: {
+        Cookie: cookieStore.toString()
+      }
+    })
+  }
   const filteredProduct = product.data.data
-
-  // const filteredProduct = collectionData.find(product => product.id === Number(id))
-
 
   const formatedPrice = (price: number) => {
     return new Intl.NumberFormat('en-US', {
@@ -158,9 +170,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               < MdOutlineShoppingBag /> {true ? "ADD TO CART" : <span>GO TO CART</span>}
             </button>
 
-            <button className="border border-gray-300 hover:border-black cursor-pointer px-2 py-3 w-[50%] flex justify-center items-center gap-1.5 text-xs sm:text-base rounded-sm transition-all duration-300 hover:scale-[1.02]">
-              <MdFavoriteBorder className="sm:text-xl" /> WISHLIST
-            </button>
+            <AddProduct
+              productId={filteredProduct.id}
+              from="productPage"
+              buttonStyles="border border-gray-300 hover:border-black cursor-pointer px-2 py-3 w-[50%] flex justify-center items-center gap-1.5 text-xs sm:text-base rounded-sm transition-all duration-300 hover:scale-[1.02]"
+              iconStyles="sm:text-xl"
+              isWishlisted={filteredProduct.is_wishlisted}
+            />
           </div>
 
 

@@ -1,5 +1,6 @@
 import { pool } from "@/dbConfig/db";
 import { NextRequest, NextResponse } from "next/server";
+import jwt from 'jsonwebtoken'
 
 function trimArrItems(array: string[]) {
   if (!Array.isArray(array)) return []
@@ -109,6 +110,27 @@ export async function POST(request: NextRequest) {
 
 export async function GET(request: NextRequest) {
   try {
+    const token = request.cookies.get('session_token')?.value
+
+    if (!token) {
+      return NextResponse.json(
+        { error: "Unauthorized access" },
+        { status: 401 }
+      )
+    }
+
+    const secretKey = process.env.JWT_SECRET
+
+    if (!secretKey) {
+      return NextResponse.json(
+        { error: "Secret key not found" },
+        { status: 400 }
+      )
+    }
+
+    const decoded = jwt.verify(token, secretKey) as { id: string }
+    const userId = decoded.id
+
     const productId = request.nextUrl.searchParams.get("id")
 
     if (!productId) {
@@ -120,27 +142,44 @@ export async function GET(request: NextRequest) {
 
     const product = await pool.query(`
       SELECT 
-        p.images,
-        p.brand, 
+        p.id,
         p.title, 
-        ROUND(AVG(r.rating)::numeric, 1) AS rating_average, 
-        COUNT(r.user_id) AS rating_count,
-        COUNT(r.review_comment) AS review_count,
+        p.description,
+        p.brand, 
+        p.images,
         p.price, 
         p.original_price, 
         p.discount_percentage,
-        p.description,
         p.shipping_information,
         p.cod_available,
         p.return_policy,
         p.highlights,
-        p.specifications
+        p.specifications,
+
+        ROUND(AVG(r.rating)::numeric, 1) AS rating_average, 
+        COUNT(r.user_id) AS rating_count,
+        COUNT(r.review_comment) AS review_count,
+
+        CASE
+          WHEN wi.product_id IS NOT NULL THEN TRUE
+          ELSE FALSE
+        END AS is_wishlisted
+
       FROM products p
+
       LEFT JOIN reviews r
         ON p.id = r.product_id
-      WHERE p.id = $1
-      GROUP BY p.id;
-    `, [productId])
+      
+      LEFT JOIN wishlists w
+        ON w.user_id = $1
+      
+      LEFT JOIN wishlist_items wi
+        ON wi.wishlist_id = w.id
+        AND wi.product_id = p.id
+
+      WHERE p.id = $2
+      GROUP BY p.id, wi.product_id;
+    `, [userId, productId])
 
     const reviews = await pool.query(`
       SELECT 
@@ -156,7 +195,7 @@ export async function GET(request: NextRequest) {
     `, [productId])
 
     const formattedReviwes = reviews
-      .rows.map(r => ({rating: r.rating, comment: r.review_comment, fullName: r.full_name, email: r.email, date: r.created_at}))
+      .rows.map(r => ({ rating: r.rating, comment: r.review_comment, fullName: r.full_name, email: r.email, date: r.created_at }))
       .filter(Boolean)
 
     if (product.rows.length === 0) {
@@ -166,7 +205,7 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    const completeProductInfo = {...product.rows[0], reviews: formattedReviwes}
+    const completeProductInfo = { ...product.rows[0], reviews: formattedReviwes }
 
     return NextResponse.json(
       { data: completeProductInfo },

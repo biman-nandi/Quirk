@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={cn(helveticaNeue.className, agravePro.variable, "font-sans", arvo.variable, sanchez.variable)}
     >
-      <body>
+      <body className="cursor-(--custom-pointer)">
         {children}
         <Toast.Provider placement="bottom" />
       </body>
