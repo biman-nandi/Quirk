@@ -1,33 +1,30 @@
 'use client'
 
-import { addressData } from "@/data/addressData";
-import { useState } from "react";
+import { toast } from "@heroui/react";
+import axios from "axios";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
-type AddressProps = {
-  id: number
-  label: string,
-  isDefault: boolean,
-  name: string,
-  addressLine1: string,
-  addressLine2: string,
-  city: string,
-  pincode: string,
-  state: string,
-  mobile: string,
-}
 
-export default function SavedAddresses() {
-  const [addresses, setAddresses] = useState(addressData)
-  const [addressOpen, setAddressOpen] = useState<AddressProps | null>(null)
+export default function SavedAddresses({
+  userAddressData
+}: {
+  userAddressData: any
+}) {
+  const router = useRouter()
+  const [addresses, setAddresses] = useState(userAddressData)
+  const [addressOpen, setAddressOpen] = useState<any>(null)
+
+  useEffect(() => {
+    setAddresses(userAddressData)
+  }, [userAddressData])
 
   const handleAddNewAddress = () => {
     setAddressOpen({
-      id: Date.now(),
-      label: "Home",
-      isDefault: false,
+      label: "home",
       name: "",
-      addressLine1: "",
-      addressLine2: "",
+      address_line1: "",
+      address_line2: "",
       city: "",
       pincode: "",
       state: "",
@@ -36,7 +33,7 @@ export default function SavedAddresses() {
   }
 
   const handleEditAddress = (id: number) => {
-    const selectedAddress = addresses.find(address => address.id === id)
+    const selectedAddress = addresses.find((address: any) => address.id === id)
 
     if (selectedAddress) {
       setAddressOpen({ ...selectedAddress })
@@ -44,41 +41,75 @@ export default function SavedAddresses() {
   }
 
   const setAsDefault = (id: number) => {
-    setAddresses(prev =>
-      prev.map(address => ({
+    setAddresses((prev: any) =>
+      prev.map((address: any) => ({
         ...address,
         isDefault: address.id === id
       }))
     )
   }
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!addressOpen) return;
 
     const isExisting = addresses.some(
-      address => address.id === addressOpen.id
+      (address: any) => address.id === addressOpen.id
     );
 
     if (isExisting) {
-      setAddresses(prev =>
-        prev.map(address =>
+      setAddresses((prev: any) =>
+        prev.map((address: any) =>
           address.id === addressOpen.id ? addressOpen : address
         )
       );
     } else {
-      setAddresses(prev => [...prev, addressOpen]);
+      setAddresses((prev: any) => [...prev, addressOpen]);
+    }
+
+    try {
+      await axios.post('/api/users/address', {
+        label: addressOpen.label,
+        name: addressOpen.name,
+        address_line1: addressOpen.address_line1,
+        address_line2: addressOpen.address_line2,
+        city: addressOpen.city,
+        pincode: addressOpen.pincode,
+        state: addressOpen.state,
+        mobile: addressOpen.mobile
+      })
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        toast.danger(error.response?.data?.error || error.message)
+      } else {
+        console.error(error instanceof Error ? error.message : "Something went wrong")
+      }
     }
 
     setAddressOpen(null);
-    alert("Address saved successfully");
   };
 
-  const handleRemove = (id: number) => {
-    setAddresses(prev => prev.filter(address => address.id !== id));
-    alert('address removed successfully')
+  const handleRemove = async (id: number) => {
+    try {
+      await axios.delete('/api/users/address', {
+        params: {
+          id: id
+        }
+      })
+      router.refresh()
+
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        toast.danger(error.response?.data?.error || error.message)
+      } else {
+        console.error(error instanceof Error ? error.message : "Something went wrong")
+      }
+    }
+
   }
+
+  console.log(userAddressData)
 
   return (
     <div>
@@ -95,21 +126,21 @@ export default function SavedAddresses() {
 
 
       <div className="mb-5">
-        {addresses.map((address) => (
+        {addresses.map((address: any) => (
           <div key={address.id} className="mt-8">
             <p className="text-sm font-bold mb-2">
-              {address.isDefault && `DEFAULT ADDRESS (`}
+              {address.is_default && `DEFAULT ADDRESS (`}
               <span>{address.label.toUpperCase()}</span>
-              {address.isDefault && ')'}
+              {address.is_default && ')'}
             </p>
 
             <div className="border border-gray-300 hover:shadow-lg text-gray-500 text-sm p-3 rounded-lg">
               <div className="font-bold mb-2 flex justify-between items-center gap-1">
                 <p>{address.name}</p>
-                <p onClick={() => setAsDefault(address.id)} className="text-right text-discount">{!address.isDefault && "+Default"}</p>
+                <p onClick={() => setAsDefault(address.id)} className="text-right text-discount">{!address.is_default && "+Default"}</p>
               </div>
-              <p>{address.addressLine1}</p>
-              <p>{address.addressLine2}</p>
+              <p>{address.address_line1}</p>
+              <p>{address.address_line2}</p>
               <p>{address.city} - {address.pincode}</p>
               <p>{address.state}</p>
 
@@ -138,12 +169,12 @@ export default function SavedAddresses() {
           <div className="fixed top-0 flex justify-center items-center w-full h-full inset-0 backdrop-blur-xs z-50">
             <div className="bg-gray-200 w-[80%] max-w-120">
               <h6 className="py-4 mb-3 px-4 bg-white border-b border-gray-400  font-black">
-                {addresses.some(address => address.id === addressOpen.id)
+                {addresses.some((address: any) => address.id === addressOpen.id)
                   ? "EDIT ADDRESS"
                   : "ADD NEW ADDRESS"}
               </h6>
 
-              <form onSubmit={handleSubmit} className="flex flex-col gap-2 text-gray-600">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-2 text-black">
                 <div className="bg-white p-3 space-y-5 ">
                   <label htmlFor="name" className="flex flex-col">Name*
                     <input
@@ -153,8 +184,8 @@ export default function SavedAddresses() {
                       required
                       placeholder="John Doe"
                       value={addressOpen?.name}
-                      onChange={(e) => setAddressOpen((prev) => (prev ? { ...prev, name: e.target.value } : null))}
-                      className="border-b border-gray-300 outline-none text-sm"
+                      onChange={(e) => setAddressOpen((prev: any) => (prev ? { ...prev, name: e.target.value } : null))}
+                      className=" text-gray-600 border-b border-gray-300 outline-none text-sm"
                     />
                   </label>
 
@@ -164,12 +195,12 @@ export default function SavedAddresses() {
                       name="mobile"
                       id="mobile"
                       value={addressOpen.mobile}
-                      onChange={(e) => setAddressOpen((prev) => (prev ? { ...prev, mobile: e.target.value } : null))}
+                      onChange={(e) => setAddressOpen((prev: any) => (prev ? { ...prev, mobile: e.target.value } : null))}
                       placeholder="1234567890"
                       required
                       pattern="[0-9]{10}"
                       maxLength={10}
-                      className="border-b border-gray-300 outline-none text-sm"
+                      className="text-gray-600 border-b border-gray-300 outline-none text-sm"
                     />
                   </label>
                 </div>
@@ -183,12 +214,12 @@ export default function SavedAddresses() {
                         name="pincode"
                         id="pincode"
                         value={addressOpen.pincode}
-                        onChange={(e) => setAddressOpen(prev => (prev ? { ...prev, pincode: e.target.value } : null))}
+                        onChange={(e) => setAddressOpen((prev: any) => (prev ? { ...prev, pincode: e.target.value } : null))}
                         placeholder="Enter your pin code"
                         required
                         pattern="[0-9]{6}"
                         maxLength={6}
-                        className="border-b border-gray-300 outline-none text-sm"
+                        className="text-gray-600 border-b border-gray-300 outline-none text-sm"
                       />
                     </label>
 
@@ -199,8 +230,9 @@ export default function SavedAddresses() {
                         id="state"
                         value={addressOpen.state}
                         required
-                        onChange={(e) => setAddressOpen(prev => (prev ? { ...prev, state: e.target.value } : null))}
-                        placeholder="Enter your state" className="border-b border-gray-300 outline-none text-sm"
+                        onChange={(e) => setAddressOpen((prev: any) => (prev ? { ...prev, state: e.target.value } : null))}
+                        placeholder="Enter your state"
+                        className="text-gray-600 border-b border-gray-300 outline-none text-sm"
                       />
                     </label>
                   </div>
@@ -210,10 +242,11 @@ export default function SavedAddresses() {
                       type="text"
                       name="address"
                       id="address"
-                      value={addressOpen.addressLine1}
+                      value={addressOpen.address_line1}
                       required
-                      onChange={(e) => setAddressOpen(prev => (prev ? { ...prev, addressLine1: e.target.value } : null))}
-                      placeholder="Enter your address here" className="border-b border-gray-300 outline-none text-sm"
+                      onChange={(e) => setAddressOpen((prev: any) => (prev ? { ...prev, address_line1: e.target.value } : null))}
+                      placeholder="Enter your address here"
+                      className="text-gray-600 border-b border-gray-300 outline-none text-sm"
                     />
                   </label>
 
@@ -222,10 +255,11 @@ export default function SavedAddresses() {
                       type="text"
                       name="localityOrTown"
                       id="localityOrTown"
-                      value={addressOpen.addressLine2}
+                      value={addressOpen.address_line2}
                       required
-                      onChange={(e) => setAddressOpen(prev => (prev ? { ...prev, addressLine2: e.target.value } : null))}
-                      placeholder="Enter your locality or town" className="border-b border-gray-300 outline-none text-sm"
+                      onChange={(e) => setAddressOpen((prev: any) => (prev ? { ...prev, address_line2: e.target.value } : null))}
+                      placeholder="Enter your locality or town"
+                      className="text-gray-600 border-b border-gray-300 outline-none text-sm"
                     />
                   </label>
 
@@ -236,8 +270,9 @@ export default function SavedAddresses() {
                       id="cityOrDistrict"
                       value={addressOpen.city}
                       required
-                      onChange={(e) => setAddressOpen(prev => (prev ? { ...prev, city: e.target.value } : null))}
-                      placeholder="Enter your city or district" className="border-b border-gray-300 outline-none text-sm"
+                      onChange={(e) => setAddressOpen((prev: any) => (prev ? { ...prev, city: e.target.value } : null))}
+                      placeholder="Enter your city or district"
+                      className="text-gray-600 border-b border-gray-300 outline-none text-sm"
                     />
                   </label>
                 </div>
@@ -248,33 +283,33 @@ export default function SavedAddresses() {
                     type="radio"
                     name="addressName"
                     id="home"
-                    value='Home'
-                    checked={addressOpen.label === "Home"}
-                    onChange={() => setAddressOpen(prev => (prev ? { ...prev, label: 'Home' } : null))}
+                    value='home'
+                    checked={addressOpen.label === "home"}
+                    onChange={() => setAddressOpen((prev: any) => (prev ? { ...prev, label: 'home' } : null))}
                   />
-                  <label htmlFor="home" className="text-sm">Home</label>
+                  <label htmlFor="home" className="text-sm text-gray-600">Home</label>
 
                   <input
                     type="radio"
                     name="addressName"
                     id="work"
-                    value='Work'
-                    checked={addressOpen.label === "Work"}
-                    onChange={() => setAddressOpen(prev => (prev ? { ...prev, label: 'Work' } : null))}
+                    value='work'
+                    checked={addressOpen.label === "work"}
+                    onChange={() => setAddressOpen((prev: any) => (prev ? { ...prev, label: 'work' } : null))}
                     className="ml-3"
                   />
-                  <label htmlFor="work" className="text-sm">Work</label>
+                  <label htmlFor="work" className="text-sm text-gray-600">Work</label>
 
                   <input
                     type="radio"
                     name="otherAddress"
                     id="otherAddress"
-                    value="Other"
-                    checked={addressOpen.label === "Other"}
-                    onChange={() => setAddressOpen(prev => (prev ? { ...prev, label: 'Other' } : null))}
+                    value="other"
+                    checked={addressOpen.label === "other"}
+                    onChange={() => setAddressOpen((prev: any) => (prev ? { ...prev, label: 'other' } : null))}
                     className="ml-3"
                   />
-                  <label htmlFor="otherAddress" className="text-sm">Other</label>
+                  <label htmlFor="otherAddress" className="text-sm text-gray-600">Other</label>
                 </div>
 
                 <div className="bg-white grid grid-cols-2 mt-3">
@@ -285,7 +320,7 @@ export default function SavedAddresses() {
                   >
                     Cancel
                   </button>
-                  <button className="bg-[#8d8d8d] py-3 cursor-pointer hover:bg-[#707070] text-white font-bold">Save</button>
+                  <button className="bg-brand py-3 cursor-pointer hover:bg-brand/90 text-white font-bold">Save</button>
                 </div>
               </form>
             </div>

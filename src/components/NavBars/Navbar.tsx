@@ -4,9 +4,10 @@ import { IoSearchSharp } from "react-icons/io5";
 import { MdFavoriteBorder, MdOutlineShoppingBag } from "react-icons/md";
 import { FaRegUser } from "react-icons/fa";
 import { menuData } from "@/data/menudata";
-import MegaMenu from '@/components/MegaMenu'
+import MegaMenu from '@/components/NavBars/MegaMenu'
 import { MenuDataProps } from "@/types";
-import LogoutButton from "./Auth/LogoutButton";
+import LogoutButton from "../Auth/LogoutButton";
+import CartCount from "../Cart/CartCount";
 
 
 export default function NavBar() {
@@ -100,7 +101,7 @@ export default function NavBar() {
             </Link>
 
             <span className="absolute top-0 right-0 -mt-2.5 -mr-3 text-sm ">
-              {/* <div className="w-full px-1 rounded-full h-full bg-red-500 text-white shrink-0">{props.cartLength}</div> */}
+              <CartCount />
             </span>
           </div>
 

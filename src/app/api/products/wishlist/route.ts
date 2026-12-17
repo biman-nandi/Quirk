@@ -74,9 +74,9 @@ export async function POST(request: NextRequest) {
       `, [productExist.rows[0].id])
 
       return NextResponse.json(
-      { message: "Product deleted from wishlist" },
-      { status: 200 }
-    )
+        { message: "Product deleted from wishlist" },
+        { status: 200 }
+      )
     }
 
     await pool.query(`
@@ -121,14 +121,37 @@ export async function GET(request: NextRequest) {
     const userId = decoded.id
 
     const wishlist = await pool.query(`
-      SELECT *
+      SELECT
+        p.id,
+        p.categories,
+        p.brand,
+        p.title,
+        p.thumbnail,
+        p.price,
+        p.original_price,
+        p.discount_percentage,
+        
+        CASE
+          WHEN ci.product_id IS NOT NULL THEN TRUE
+          ELSE FALSE
+        END AS is_added_to_cart
       FROM wishlists w
+
       JOIN wishlist_items i
         ON w.id = i.wishlist_id
+
       JOIN products p
         ON p.id = i.product_id
-      WHERE w.user_id = $1
-    `, [userId])
+      
+      LEFT JOIN carts c
+        ON c.user_id = $1
+      
+      LEFT JOIN cart_items ci
+        ON ci.cart_id = c.id
+        AND ci.product_id = p.id
+        
+        WHERE w.user_id = $2
+    `, [userId, userId])
 
     if (wishlist.rows.length === 0) {
       return NextResponse.json(
@@ -162,8 +185,8 @@ export async function DELETE(request: NextRequest) {
 
     if (!token) {
       return NextResponse.json(
-        {error: 'Unauthorized access'},
-        {status: 401}
+        { error: 'Unauthorized access' },
+        { status: 401 }
       )
     }
 
@@ -171,12 +194,12 @@ export async function DELETE(request: NextRequest) {
 
     if (!secretKey) {
       return NextResponse.json(
-        {error: 'Secret key not found'},
-        {status: 400}
+        { error: 'Secret key not found' },
+        { status: 400 }
       )
     }
 
-    const decoded = jwt.verify(token, secretKey) as {id: string}
+    const decoded = jwt.verify(token, secretKey) as { id: string }
 
     const userId = decoded.id
 

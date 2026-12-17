@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Footer from "@/components/Footer";
-import NavBar from "@/components/Navbar";
+import Footer from "@/components/NavBars/Footer";
+import NavBar from "@/components/NavBars/Navbar";
 import Link from "next/link";
 
 export default async function NotFoundPage() {

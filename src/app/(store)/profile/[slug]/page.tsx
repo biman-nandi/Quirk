@@ -7,6 +7,8 @@ import { notFound } from "next/navigation";
 import { MdFilterAlt } from "react-icons/md";
 import { orderData } from "@/data/orderData";
 import SavedAddresses from "@/components/Profile/SavedAddresses";
+import axios from "axios";
+import { cookies } from "next/headers";
 
 export default async function ProductSlugPage({
   params
@@ -14,9 +16,28 @@ export default async function ProductSlugPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
+  const cookieStore = await cookies()
 
   if (slug !== 'orders' && slug !== 'manage-address') {
     notFound()
+  }
+
+  let result;
+
+  if (slug === 'manage-address') {
+    try {
+      result = await axios.get(`${process.env.BASE_URL}/api/users/address`, {
+        headers: {
+          Cookie: cookieStore.toString()
+        }
+      })
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 404) {
+        console.error(error.message)
+      } else {
+        throw error;
+      }
+    }
   }
 
   return (
@@ -81,7 +102,7 @@ export default async function ProductSlugPage({
           </div>
         </div> :
 
-        <SavedAddresses />
+        <SavedAddresses userAddressData={result?.data.data} />
       }
     </div>
   );

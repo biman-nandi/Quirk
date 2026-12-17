@@ -41,7 +41,7 @@ export default async function CollectionPage({
     <main className="px-3 sm:px-10 my-10">
       <p className="uppercase mb-2 text-xs tracking-widest">Home</p>
 
-      <h1 className="uppercase mb-15 text-4xl font-bold">Shop All</h1>
+      <h1 className="uppercase mb-15 text-4xl font-bold">{categorySlug[categorySlug.length-1]}</h1>
 
       <Suspense fallback={null}>
         <CategoryFilters />

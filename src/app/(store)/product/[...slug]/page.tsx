@@ -10,6 +10,7 @@ import { notFound } from "next/navigation";
 import axios from "axios";
 import AddProduct from "@/components/Wishlist/AddProduct";
 import { cookies } from "next/headers";
+import AddToCart from "@/components/Cart/AddToCart";
 
 
 
@@ -166,9 +167,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
           {/* Add to Cart & Wishlist btn */}
           <div className="flex gap-3 mt-5 mb-7 font-semibold">
-            <button className="w-[50%] flex justify-center items-center gap-2 bg-brand text-white text-xs sm:text-base cursor-pointer rounded-sm transition-all duration-300 hover:scale-[1.02]">
-              < MdOutlineShoppingBag /> {true ? "ADD TO CART" : <span>GO TO CART</span>}
-            </button>
+            <AddToCart 
+              productId={filteredProduct.id}
+              buttonStyle="w-[50%] flex justify-center items-center gap-2 bg-brand text-white text-xs sm:text-base cursor-pointer rounded-sm transition-all duration-300 hover:scale-[1.02]"
+              type="product"
+              isAddedToCart={filteredProduct.is_added_to_cart}
+            />
 
             <AddProduct
               productId={filteredProduct.id}

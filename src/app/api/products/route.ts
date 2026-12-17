@@ -163,7 +163,12 @@ export async function GET(request: NextRequest) {
         CASE
           WHEN wi.product_id IS NOT NULL THEN TRUE
           ELSE FALSE
-        END AS is_wishlisted
+        END AS is_wishlisted,
+
+        CASE
+          WHEN ci.product_id IS NOT NULL THEN TRUE
+          ELSE FALSE
+        END AS is_added_to_cart
 
       FROM products p
 
@@ -176,10 +181,17 @@ export async function GET(request: NextRequest) {
       LEFT JOIN wishlist_items wi
         ON wi.wishlist_id = w.id
         AND wi.product_id = p.id
+      
+      LEFT JOIN carts c
+        ON c.user_id = $2
+      
+      LEFT JOIN cart_items ci
+        ON ci.cart_id = c.id
+        AND ci.product_id = p.id
 
-      WHERE p.id = $2
-      GROUP BY p.id, wi.product_id;
-    `, [userId, productId])
+      WHERE p.id = $3
+      GROUP BY p.id, wi.product_id, ci.product_id;
+    `, [userId, userId, productId])
 
     const reviews = await pool.query(`
       SELECT 

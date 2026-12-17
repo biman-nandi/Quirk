@@ -5,6 +5,7 @@ import Link from "next/link";
 import axios from "axios";
 import { cookies } from "next/headers";
 import RemoveProduct from "@/components/Wishlist/RemoveProduct";
+import AddToCart from "@/components/Cart/AddToCart";
 
 export default async function WishlistPage() {
   const cookieStore = await cookies()
@@ -59,9 +60,12 @@ export default async function WishlistPage() {
                       </div>
                     </div>
 
-                    <button className="w-full border-t border-gray-300 py-3 text-brand text-sm tracking-wider font-bold cursor-pointer">
-                      ADD TO CART
-                    </button>
+                    <AddToCart 
+                      productId={product.id}
+                      isAddedToCart={product.is_added_to_cart}
+                      buttonStyle="w-full border-t border-gray-300 py-3 text-brand text-sm tracking-wider font-bold cursor-pointer" 
+                      type="wishlist"
+                    />
                   </div>
                 ))}
               </div>
