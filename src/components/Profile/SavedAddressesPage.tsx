@@ -18,10 +18,11 @@ export default function SavedAddresses({
   useEffect(() => {
     setAddresses(userAddressData)
   }, [userAddressData])
+  console.log(userAddressData)
 
   const handleAddNewAddress = () => {
     setAddressOpen({
-      label: "home",
+      label: `${userAddressData?.length === 0 ? "home" : userAddressData?.length === 1 ? "work" : "other"}`,
       name: "",
       address_line1: "",
       address_line2: "",
@@ -126,8 +127,8 @@ export default function SavedAddresses({
 
 
       <div className="mb-5">
-        {addresses.map((address: any) => (
-          <div key={address.id} className="mt-8">
+        {addresses.map((address: any, idx: number) => (
+          <div key={idx} className="mt-8">
             <p className="text-sm font-bold mb-2">
               {address.is_default && `DEFAULT ADDRESS (`}
               <span>{address.label.toUpperCase()}</span>

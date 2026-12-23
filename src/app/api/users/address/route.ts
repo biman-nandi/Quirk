@@ -213,7 +213,7 @@ export async function DELETE(request: NextRequest) {
       FROM address_items
       WHERE id = $1 
         AND address_id = $2
-    `, [id])
+    `, [id, addressId])
 
     if (addressItem.rows.length === 0) {
       return NextResponse.json(

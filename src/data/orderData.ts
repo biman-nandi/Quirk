@@ -1,7 +1,7 @@
 export const orderData = [
   {
     id: "ORD-2024-001",
-    status: "In Transit",
+    status: "Order Placed",
     statusMessage: "Arriving tomorrow",
     product: {
       brand: "Peter England",
@@ -12,7 +12,7 @@ export const orderData = [
   },
   {
     id: "ORD-2024-002",
-    status: "Delivered",
+    status: "Confirmed",
     statusMessage: "Delivered on 12 Jan",
     product: {
       brand: "Levi's",
@@ -23,7 +23,7 @@ export const orderData = [
   },
   {
     id: "ORD-2024-003",
-    status: "Out for Delivery",
+    status: "Processing",
     statusMessage: "Arriving today",
     product: {
       brand: "Nike",
@@ -34,7 +34,7 @@ export const orderData = [
   },
   {
     id: "ORD-2024-004",
-    status: "In Transit",
+    status: "Shipped",
     statusMessage: "Arriving in 2 days",
     product: {
       brand: "H&M",
@@ -45,7 +45,7 @@ export const orderData = [
   },
   {
     id: "ORD-2024-005",
-    status: "Delivered",
+    status: "Out for Delivery",
     statusMessage: "Delivered on 08 Jan",
     product: {
       brand: "Allen Solly",
@@ -56,7 +56,7 @@ export const orderData = [
   },
   {
     id: "ORD-2024-006",
-    status: "Order Placed",
+    status: "Delivered",
     statusMessage: "Processing your order",
     product: {
       brand: "Puma",
@@ -67,7 +67,7 @@ export const orderData = [
   },
   {
     id: "ORD-2024-007",
-    status: "In Transit",
+    status: "Cancelled",
     statusMessage: "Arriving tomorrow",
     product: {
       brand: "Raymond",
@@ -78,7 +78,7 @@ export const orderData = [
   },
   {
     id: "ORD-2024-008",
-    status: "Delivered",
+    status: "Return Requested",
     statusMessage: "Delivered on 05 Jan",
     product: {
       brand: "US Polo",
@@ -89,7 +89,7 @@ export const orderData = [
   },
   {
     id: "ORD-2024-009",
-    status: "Cancelled",
+    status: "Returned",
     statusMessage: "Refund initiated",
     product: {
       brand: "Van Heusen",
@@ -100,7 +100,7 @@ export const orderData = [
   },
   {
     id: "ORD-2024-010",
-    status: "Out for Delivery",
+    status: "Refund Initiated",
     statusMessage: "Arriving today",
     product: {
       brand: "Adidas",
